@@ -56,6 +56,36 @@ Resources/          afbeeldingen die in de antwoorden gebruikt worden
 
 `scheduler.js` en `storage.js` werken zowel in de browser als in Node (`require`), zodat ze los te testen zijn.
 
+```
+tests/              unit tests (Vitest)
+e2e/                browsertests (Playwright)
+vitest.config.mjs   testconfiguratie + minimale dekking
+playwright.config.mjs
+package.json        testscripts en vaste versies van de testtools
+```
+
+## Tests
+
+De logica en de pagina worden automatisch getest. Nodig: Node.js 22.12 of hoger en Google Chrome.
+
+```bash
+npm install              # eenmalig: installeert Vitest en Playwright (geen browser-download, gebruikt je Chrome)
+npm test                 # unit tests: scheduler, opslag en vragenbank (Vitest)
+npm run test:coverage    # idem, met dekkingsrapport in coverage/ (faalt onder 90% lijnen)
+npm run test:e2e         # browsertests: de echte pagina in Chrome (Playwright)
+npm run test:all         # alles na elkaar
+```
+
+| Map / bestand | Wat wordt getest |
+|---|---|
+| `tests/scheduler.test.js` | dozen en intervallen, fout/twijfel/goed, oefenmodus, wachtrij, tellingen |
+| `tests/storage.test.js` | bewaren, laden, importeren, controleren en werken zonder `localStorage` |
+| `tests/questions.test.js` | vragenbank: unieke ids, bestaande onderwerpen, afbeeldingen bestaan, geen ingeslikte Java-generics |
+| `e2e/quiz.spec.mjs` | volledige sessie in Chrome: fout antwoord komt terug, voortgang na herladen, onderwerpfilter, afbeeldingen, waarschuwing zonder opslag |
+
+Pas je de logica of de vragen aan (zelf of met een AI-agent), draai dan `npm run test:all`. Pas pas iets in
+`js/` aan als de tests daarna nog groen zijn; nieuwe logica krijgt een nieuwe test in `tests/`.
+
 ## Vragen toevoegen of aanpassen
 
 Voeg in `js/questions.js` een object toe aan `questions`:
@@ -68,6 +98,8 @@ Voeg in `js/questions.js` een object toe aan `questions`:
   answer: "Uitleg ... <img src=\"Resources/voorbeeld.JPG\" alt=\"voorbeeld\">", // eenvoudige HTML mag
 },
 ```
+
+Draai daarna `npm test`: de test op de vragenbank controleert of de id uniek is, het onderwerp bestaat en elke afbeelding gevonden wordt.
 
 De voortgang hangt aan de `id`. Pas je de tekst van een vraag aan, dan blijft de voortgang behouden;
 geef je ze een andere id, dan begint ze opnieuw als nieuwe vraag.

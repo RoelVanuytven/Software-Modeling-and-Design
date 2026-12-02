@@ -1,0 +1,22 @@
+{
+  "name": "software-modeling-and-design-quiz",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Herhalingsquiz Software Modeling and Design met slimme herhaling (Leitner) en voortgang in de browser.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run --coverage && playwright test"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "5.1.2"
+  }
+}
